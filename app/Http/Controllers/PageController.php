@@ -16,5 +16,8 @@ public function kontakt(){
 public function impressum(){
     return view('impressum' );
 }
+public function pinguine(){
+    return view('pinguine' );
+}
 
 }
