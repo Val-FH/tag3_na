@@ -1,3 +1,3 @@
 <footer>
-    eine Hausaufgabe 
+    eine Hausaufgabe 2026
 </footer>
