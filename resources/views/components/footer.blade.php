@@ -1,3 +1,3 @@
 <footer>
-    eine Hausaufgabe 
+    eine Hausaufgabe mega cool
 </footer>
