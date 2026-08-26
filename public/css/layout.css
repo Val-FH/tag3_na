@@ -1,0 +1,40 @@
+body {
+    font-family: 'Lucida Sans';
+    background:pink;
+    margin: 0;
+}
+
+nav {
+    display: flex;             /* Links nebeneinander */
+    gap: 0.5rem;               /* Abstand dazwischen */
+    background: hotpink;
+    padding: 0.75rem 1rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;     /* kein Unterstrich */
+    padding: 0.25rem 0.75rem;  /* aus Text wird Klick-Fläche */
+    border-radius: 4px;
+}
+
+nav a:hover   { background: skyblue; }
+nav a.active  { background: blueviolet; }
+
+main {
+    max-width: 700px;
+    margin: 2rem auto 3rem;    /* mittig, mit Abstand zur Nav */
+    padding: 1.5rem;
+}
+
+h1 {
+    color: hotpink;
+    margin: 0 0 1rem;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 0.85rem;
+    padding: 1rem;
+}
