@@ -1,3 +1,3 @@
 <footer>
-    eine Hausaufgabe mega cool
+    Die Kursanmeldung wurde von Valerie H. erstellt. <br>
 </footer>

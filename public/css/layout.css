@@ -38,3 +38,27 @@ footer {
     font-size: 0.85rem;
     padding: 1rem;
 }
+table {
+     border:blueviolet thin solid; 
+     text-align: center;
+     width: 80%;
+     margin: 0 auto;
+    }
+th,td {
+    border:blueviolet thin solid; 
+    border-collapse: collapse; }
+caption {
+     text-align: left; }
+div .fehler {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}     
+input, textarea {
+    display: block;
+    width: 50%;
+    font-size: 1rem;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+
+}
