@@ -1,3 +1,3 @@
 <footer>
-    Die Kursanmeldung wurde von Valerie H. erstellt. <br>
+    eine Hausaufgabe 2026
 </footer>
