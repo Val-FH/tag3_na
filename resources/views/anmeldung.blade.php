@@ -29,7 +29,7 @@
         <select id="kurs" name="kurs" required>
             <option value="">Bitte wählen</option>
             @foreach ($kurse as $key => $value)
-                <option value="{{ $key }}">{{ $key }}</option>
+                <option value="{{ $key }}" @selected(old('kurs') == $key)>{{ $key }}</option>
             @endforeach
         </select>
         @error('kurs')
@@ -39,9 +39,9 @@
 
         <fieldset>
             <legend>Teilnahmeart</legend>
-            <input type="radio" id="online" name="teilnahme" value="online" <?= old('teilnahme') == 'online' ? 'selected' : '' ?> required>
+            <input type="radio" id="online" name="teilnahme" value="online" @checked(old('teilnahme') == 'online') required>
             <label for="online">Online</label><br>
-            <input type="radio" id="vor_ort" name="teilnahme" value="vor_ort" <?= old('teilnahme') == 'vor_ort' ? 'selected' : '' ?> required>
+            <input type="radio" id="vor_ort" name="teilnahme" value="vor_ort" @checked(old('teilnahme') == 'vor_ort') required>
             <label for="vor_ort">Vor Ort</label>
         </fieldset>
         @error('teilnahme')
@@ -67,7 +67,7 @@
          <fieldset>
         <legend>Möchten Sie die Datenschutzbestimmungen akzeptieren?</legend>
 
-        <input type="checkbox" id="datenschutz" name="datenschutz" value="1" <?= old('datenschutz') == '1' ? 'checked' : '' ?> >
+        <input type="checkbox" id="datenschutz" name="datenschutz" value="1" @checked(old('datenschutz') == '1') required>
         <label for="datenschutz_ja">Ja, ich akzeptiere die Datenschutzbestimmungen.</label> <br><br>
 
         </fieldset>
@@ -75,6 +75,18 @@
             <div class="fehler">{{ $message }}</div>
          @enderror
          <br><br>
+
+        <fieldset>
+          <legend> Interessen</legend>    
+          @foreach(['Backend', 'Frontend','Datenbank','Testing'] as $interesse)
+            <input type="checkbox" id="interesse_{{ $interesse }}" name="interessen[]" value="{{ $interesse }}"
+             @checked(in_array($interesse, old('interessen', [])))>
+            <label for="interesse_{{ $interesse }}">{{ $interesse }}</label> <br>
+          @endforeach
+        </fieldset> 
+        @error('interessen')
+            <div class="fehler">{{ $message }}</div>
+        @enderror
         <button type="submit">Anmelden</button>
     </form>
 

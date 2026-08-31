@@ -17,4 +17,8 @@ class Anmeldung extends Model
         'interessen',
         'datenschutz'
     ];
+
+    protected $casts = [
+        'startdatum' => 'date'
+    ];
 }

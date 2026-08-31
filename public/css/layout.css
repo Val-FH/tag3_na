@@ -49,7 +49,7 @@ th,td {
     border-collapse: collapse; }
 caption {
      text-align: left; }
-div .fehler {
+div.fehler {
     color: red;
     font-size: 0.85rem;
     margin-top: 0.25rem;

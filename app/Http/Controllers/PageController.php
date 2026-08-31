@@ -45,13 +45,14 @@ public function anmeldungAuswerten(Request $request){
         'nachname' => ['required', 'string','min:2' ,'max:255'],
         'email' => ['required', 'email', 'max:255'],
         'kurs' => ['required'],
-        'teilnahme' => ['required'],
+        'teilnahme' => ['required', 'in:vor_ort, online'],
         'startdatum' => ['nullable', 'date'],
         'bemerkung' => ['nullable', 'string','max:500'],
         'datenschutz' => ['required'],
+        'interessen' =>['nullable', 'array'],
     ]);    
 
-Anmeldung::create([
+Anmeldung::create($request->only([
     'vorname' => $request->input('vorname'),
     'nachname' => $request->input('nachname'),
     'email' => $request->input('email'),
@@ -60,25 +61,18 @@ Anmeldung::create([
     'startdatum' => $request->input('startdatum'),
     'bemerkung' => $request->input('bemerkung'),
     'datenschutz' => $request->input('datenschutz')
-]);
-    $vorname = $request->input('vorname');
-    $nachname = $request->input('nachname');
-    $email = $request->input('email');
-    $kurs = $request->input('kurs');    
-    $teilnahme = $request->input('teilnahme');
-    $startdatum = $request->input('startdatum');
-    $bemerkung = $request->input('bemerkung');
-    $datenschutz = $request->input('datenschutz');
+]));
 
     return redirect('/danke')->with([
-        'vorname' => $vorname,
-        'nachname' => $nachname,
-        'email' => $email,
-        'kurs' => $kurs,
-        'teilnahme' => $teilnahme,
-        'startdatum' => $startdatum,
-        'bemerkung' => $bemerkung,
-        'datenschutz' => $datenschutz,
+        'vorname' => $request->input('vorname'),
+        'nachname' => $request->input('nachname'),
+        'email' => $request->input('email'),
+        'kurs' => $request->input('kurs'),
+        'teilnahme' => $request->input('teilnahme'),
+        'startdatum' => $request->input('startdatum'),
+        'bemerkung' => $request->input('bemerkung'),
+        'datenschutz' => $request->input('datenschutz'),
+        'interessen' => $request->input('interessen', []),
     ]);
 }
 

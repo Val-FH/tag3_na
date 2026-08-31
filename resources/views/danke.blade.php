@@ -1,9 +1,11 @@
 <x-layout title="Danke">
 
-<h1>Hallo {{ session('vorname') }} {{ session('nachname') }}, <br>
+
+ <h1>Hallo {{ session('vorname') }} {{ session('nachname') }}, <br>
+    Deine Anmeldung ist angekommen! <br>
     Vielen Dank für deine Anmeldung!</h1>
-<br>
-<p> Deine Anmeldung : <br>
+  <br>
+   <p> Deine Anmeldung : <br>
     
     Vorname: {{ session('vorname') }} <br>
     Nachname: {{ session('nachname') }} <br>
@@ -12,10 +14,10 @@
     Teilnahmeart: {{ session('teilnahme') }} <br>
     Gewünschtes Startdatum: {{ session('startdatum') }} <br>
     Bemerkung: {{ session('bemerkung') }} <br>
-  <!--  Interessen: @if(is_array(session('interessen'))) {{ implode(', ', session('interessen')) }} @endif <br> -->
+    Interessen: @if(session('interessen')) {{ implode(', ', session('interessen')) }} @endif <br>
     Datenschutzbestimmungen akzeptiert: {{ session('datenschutz') == '1' ? 'Ja' : 'Nein' }}
     
-</p>    
+   </p>    
 
 
 </x-layout>
