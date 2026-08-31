@@ -53,14 +53,14 @@ public function anmeldungAuswerten(Request $request){
     ]);    
 
 Anmeldung::create($request->only([
-    'vorname' => $request->input('vorname'),
-    'nachname' => $request->input('nachname'),
-    'email' => $request->input('email'),
-    'kurs' => $request->input('kurs'),
-    'teilnahme' => $request->input('teilnahme'),
-    'startdatum' => $request->input('startdatum'),
-    'bemerkung' => $request->input('bemerkung'),
-    'datenschutz' => $request->input('datenschutz')
+    'vorname',
+    'nachname' ,
+    'email',
+    'kurs' ,
+    'teilnahme',
+    'startdatum',
+    'bemerkung',
+    'datenschutz' ,
 ]));
 
     return redirect('/danke')->with([
@@ -78,6 +78,12 @@ Anmeldung::create($request->only([
 
 public function danke(){
     return view('danke');
+}
+public function anmeldungen(){
+    $anmeldungen = Anmeldung::latest('id')->get();
+    return view('anmeldungen', [
+        'anmeldungen' => $anmeldungen,
+    ]);
 }
 
 }

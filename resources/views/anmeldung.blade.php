@@ -1,10 +1,17 @@
 <x-layout title="Anmeldung">
-
+   {{-- Fehlerlisten-Ausgabe --}}
+    @if ($errors->any())
+        <ul>
+            @foreach($errors->all() as $fehler)
+                <li> {{ $fehler }} </li>
+            @endforeach
+        </ul>
+    @endif
 
     <h1>Hier kannst du dich zu einem unserer Kurse anmelden.</h1>
     <br>
 
-    <form action="/anmeldung" method="POST">
+    <form action="/anmeldung" method="POST" novalidate>
         @csrf
         <label for="vorname">Vorname:</label>
         <input type="text" id="vorname" name="vorname" value="{{ old('vorname') }}" required>
@@ -13,16 +20,12 @@
 
         <label for="nachname">Nachname:</label>
         <input type="text" id="nachname" name="nachname" value="{{ old('nachname') }}" required>
-        @error('nachname')
-            <div class="fehler">{{ $message }}</div>    
-        @enderror 
+        <x-error name="nachname" /> 
         <br><br>
 
         <label for="email">E-Mail:</label>
         <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-        @error('email')
-            <div class="fehler">{{ $message }}</div>    
-        @enderror                             
+        <x-error name="email" />
         <br><br>
 
         <label for="kurs">Kurs:</label>
@@ -32,9 +35,8 @@
                 <option value="{{ $key }}" @selected(old('kurs') == $key)>{{ $key }}</option>
             @endforeach
         </select>
-        @error('kurs')
-            <div class="fehler">{{ $message }}</div>    
-        @enderror                           
+        <x-error name="kurs" />
+                                    
         <br><br>
 
         <fieldset>
@@ -44,24 +46,18 @@
             <input type="radio" id="vor_ort" name="teilnahme" value="vor_ort" @checked(old('teilnahme') == 'vor_ort') required>
             <label for="vor_ort">Vor Ort</label>
         </fieldset>
-        @error('teilnahme')
-            <div class="fehler">{{ $message }}</div>
-        @enderror    
+      <x-error name="teilnahme" /> 
 
         <label for="startdatum">Gewünschtes Startdatum</label>
         <input type="date" id="startdatum" name="startdatum" value="{{ old('startdatum') }}">
-        @error('startdatum')
-            <div class="fehler">{{ $message }}</div>    
-        @enderror
+        <x-error name="startdatum" /> 
         <br><br>
 
         <label for="bemerkung">Bemerkung:</label><br>
         <textarea id="bemerkung" name="bemerkung" rows="4" cols="50"
             placeholder="Falls Sie weitere Fragen haben, schreiben Sie uns diese gerne hier !"
             value="{{ old('bemerkung') }}"></textarea>
-        @error('bemerkung')
-            <div class="fehler">{{ $message }}</div>
-        @enderror
+        <x-error name="bemerkung" /> 
         <br><br>
         
          <fieldset>
@@ -71,9 +67,7 @@
         <label for="datenschutz_ja">Ja, ich akzeptiere die Datenschutzbestimmungen.</label> <br><br>
 
         </fieldset>
-         @error('datenschutz')
-            <div class="fehler">{{ $message }}</div>
-         @enderror
+        <x-error name="datenschutz" /> 
          <br><br>
 
         <fieldset>
@@ -84,9 +78,7 @@
             <label for="interesse_{{ $interesse }}">{{ $interesse }}</label> <br>
           @endforeach
         </fieldset> 
-        @error('interessen')
-            <div class="fehler">{{ $message }}</div>
-        @enderror
+        <x-error name="interessen" /> 
         <button type="submit">Anmelden</button>
     </form>
 
